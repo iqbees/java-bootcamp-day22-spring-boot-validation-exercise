@@ -70,4 +70,26 @@ public class ProjectController {
         projects.remove(index);
         return ResponseEntity.status(200).body(new ApiResponse("Project deleted successfully"));
     }
+
+    @PutMapping("/update-status/{index}/{status}")
+    public ResponseEntity<ApiResponse> updateProjectStatus(@PathVariable int index, @PathVariable String status) {
+        Project project = projects.get(index);
+
+        if (status.equalsIgnoreCase("Completed")) {
+            return ResponseEntity.status(400).body(new ApiResponse("This project is already completed"));
+        }
+
+        if (project.getStatus().equalsIgnoreCase("Not Started")
+                && !status.equalsIgnoreCase("In Progress")) {
+            return ResponseEntity.status(400).body(new ApiResponse("The status is currently Not Started, so the next status should be In Progress (You entered: " + status + ")."));
+        }
+
+        if (project.getStatus().equalsIgnoreCase("In Progress")
+                && !status.equalsIgnoreCase("Completed")) {
+            return ResponseEntity.status(400).body(new ApiResponse("The status is currently In Progress, so the next status should be Completed (You entered: " + status + ")."));
+        }
+
+        project.setStatus(status);
+        return ResponseEntity.status(200).body(new ApiResponse("Project status updated successfully"));
+    }
 }
