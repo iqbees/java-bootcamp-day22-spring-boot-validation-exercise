@@ -92,4 +92,25 @@ public class ProjectController {
         project.setStatus(status);
         return ResponseEntity.status(200).body(new ApiResponse("Project status updated successfully"));
     }
+
+    @GetMapping("/get-by-title/{title}")
+    public ResponseEntity<?> getProjectByTitle(@PathVariable String title) {
+        for (Project project : projects) {
+            if (project.getTitle().equalsIgnoreCase(title)) {
+                return ResponseEntity.status(200).body(project);
+            }
+        }
+        return ResponseEntity.status(400).body(new ApiResponse("Project not found with that title"));
+    }
+
+    @GetMapping("/get-by-company/{name}")
+    public ResponseEntity<?> getProjectsByCompanyName(@PathVariable String name) {
+        List<Project> projectsByCompany = new ArrayList<>();
+        for (Project project : projects) {
+            if (project.getCompanyName().equalsIgnoreCase(name)) {
+                projectsByCompany.add(project);
+            }
+        }
+        return ResponseEntity.status(200).body(projectsByCompany);
+    }
 }
