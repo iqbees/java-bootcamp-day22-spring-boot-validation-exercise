@@ -23,7 +23,7 @@ public class Project {
     private String description;
 
     @NotEmpty(message = "Status should be not empty")
-    @Pattern(regexp = "^(?i)(not started|in progress|completed)$", message = "Status should be either")
+    @Pattern(regexp = "^(?i)(not started|in progress|completed)$", message = "Status should be either 'not started', 'in progress', or 'completed'")
     private String status;
 
     @NotEmpty(message = "Company name should be not empty")
