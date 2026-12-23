@@ -1,6 +1,7 @@
 package com.example.projectsystem.Model;
 
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -22,6 +23,7 @@ public class Project {
     private String description;
 
     @NotEmpty(message = "Status should be not empty")
+    @Pattern(regexp = "^(?i)(not started|in progress|completed)$", message = "Status should be either")
     private String status;
 
     @NotEmpty(message = "Company name should be not empty")
