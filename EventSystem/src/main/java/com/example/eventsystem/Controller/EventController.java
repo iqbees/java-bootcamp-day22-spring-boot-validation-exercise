@@ -58,4 +58,21 @@ public class EventController {
         events.remove(index);
         return ResponseEntity.status(200).body(new ApiResponse("Event deleted successfully"));
     }
+
+    @PutMapping("/change-capacity/{index}/{capacity}")
+    public ResponseEntity<ApiResponse> changeEventCapacity(@PathVariable int index, @PathVariable int capacity) {
+        Event event = events.get(index);
+        event.setCapacity(capacity);
+        return ResponseEntity.status(200).body(new ApiResponse("Event capacity updated successfully"));
+    }
+
+    @GetMapping("/get-by-id/{id}")
+    public ResponseEntity<?> getEventById(@PathVariable String id) {
+        for (Event event : events) {
+            if (event.getId().equals(id)) {
+                return ResponseEntity.status(200).body(event);
+            }
+        }
+        return ResponseEntity.status(400).body(new ApiResponse("Event not found with that ID"));
+    }
 }
